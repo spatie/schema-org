@@ -174,6 +174,20 @@ it('escapes html tags in property values to prevent script break-out', function 
     expect($type->toScript())->toBe($expected);
 });
 
+it('keeps the ld json script when a property value is not valid utf-8', function () {
+    $type = new DummyType();
+
+    // A byte-based cut through a multibyte character, as substr('Café crème', 0, 4) gives.
+    $type->setProperty('foo', "Caf\xC3");
+    $type->setProperty('bar', 'baz');
+
+    $expected = '<script type="application/ld+json">'.
+        '{"@context":"https://schema.org","@type":"DummyType","foo":"Caf'."\u{FFFD}".'","bar":"baz"}'.
+        '</script>';
+
+    expect($type->toScript())->toBe($expected);
+});
+
 it('can create an ld json script tag with nonce attribute', function () {
     $type = new DummyType();
 
