@@ -2,6 +2,16 @@
 
 All Notable changes to `schema-org` will be documented in this file.
 
+## 5.0.3 - 2026-12-16
+
+### What changed
+
+Keep JSON-LD output when a property contains invalid UTF-8. Invalid bytes become the replacement character (U+FFFD), while the remaining schema is preserved. Valid UTF-8 output and script-tag escaping remain unchanged.
+
+Thanks to @codemaster844 for the fix and regression test in https://github.com/spatie/schema-org/pull/251.
+
+**Full changelog**: https://github.com/spatie/schema-org/compare/5.0.2...5.0.3
+
 ## 5.0.2 - 2026-09-30
 
 ### What's Changed
