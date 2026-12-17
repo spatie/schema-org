@@ -30,7 +30,7 @@ echo $localBusiness->toScript();
 ```html
 <script type="application/ld+json">
 {
-    "@context": "https:\/\/schema.org",
+    "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Spatie",
     "email": "info@spatie.be",
