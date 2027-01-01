@@ -359,6 +359,72 @@ it('can render identifier for typed identifiers', function () {
     expect($productType->toArray())->toBe($expected);
 });
 
+it('keeps identifier for a list of identifiers', function () {
+    $type = new DummyType();
+
+    $type->setProperty('identifier', ['https://doi.org/10.1000/182', 'ark:/12345/fk1234']);
+
+    $expected = [
+        '@context' => 'https://schema.org',
+        '@type' => 'DummyType',
+        'identifier' => ['https://doi.org/10.1000/182', 'ark:/12345/fk1234'],
+    ];
+
+    expect($type->toArray())->toBe($expected);
+    expect($type->getProperty('identifier'))->toBe(['https://doi.org/10.1000/182', 'ark:/12345/fk1234']);
+});
+
+it('keeps identifier for a list of typed identifiers', function () {
+    $productType = new Product();
+    $isbn = new PropertyValue();
+    $isbn->propertyID('ISBN')->value('9780306406157');
+    $sku = new PropertyValue();
+    $sku->propertyID('SKU')->value('A-1');
+    $productType->setProperty('identifier', [$isbn, $sku]);
+
+    $expected = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'identifier' => [
+            [
+                '@type' => 'PropertyValue',
+                'propertyID' => 'ISBN',
+                'value' => '9780306406157',
+            ],
+            [
+                '@type' => 'PropertyValue',
+                'propertyID' => 'SKU',
+                'value' => 'A-1',
+            ],
+        ],
+    ];
+
+    expect($productType->toArray())->toBe($expected);
+});
+
+it('keeps at id next to a list of identifiers', function () {
+    $type1 = new AnotherDummyType();
+    $type1->setProperty('@id', '#1');
+    $type1->setProperty('identifier', ['a', 'b']);
+    $type2 = new DummyType();
+    $type2->setProperty('referenced', $type1->referenced());
+
+    expect($type2->toArray())->toBe([
+        '@context' => 'https://schema.org',
+        '@type' => 'DummyType',
+        'referenced' => [
+            '@id' => '#1',
+        ],
+    ]);
+
+    expect($type1->toArray())->toBe([
+        '@context' => 'https://schema.org',
+        '@type' => 'AnotherDummyType',
+        '@id' => '#1',
+        'identifier' => ['a', 'b'],
+    ]);
+});
+
 it('can reference type by identifier', function () {
     $type1 = new AnotherDummyType();
     $type1->setProperty('identifier', '#1');

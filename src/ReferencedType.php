@@ -29,7 +29,7 @@ class ReferencedType implements Type, JsonSerializable
 
         $identifier = $this->type->getProperty('identifier');
 
-        if ($identifier === null || $identifier instanceof Type) {
+        if ($identifier === null || $identifier instanceof Type || is_array($identifier)) {
             $identifier = $this->type->getProperty('@id');
         }
 
