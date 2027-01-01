@@ -134,6 +134,7 @@ abstract class BaseType implements Type, ArrayAccess, JsonSerializable
         if (
             isset($this['identifier'])
             && ! $this['identifier'] instanceof Type
+            && ! is_array($this['identifier'])
         ) {
             $this->setProperty('@id', $this['identifier']);
             unset($this['identifier']);
